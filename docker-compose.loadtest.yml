@@ -1,0 +1,11 @@
+services:
+  k6:
+    image: grafana/k6:0.52.0
+    volumes:
+      - ./loadtest:/scripts:ro
+    environment:
+      BASE_URL: http://nginx:8080
+      DEMO_KEY: ${DEMO_KEY:-rl_demo_key_00000000000000000000000000000000}
+    depends_on:
+      - nginx
+
